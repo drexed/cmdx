@@ -6,7 +6,7 @@
 <title>
   Class: CMDx::Configuration
   
-    &mdash; Documentation by YARD 0.9.45
+    &mdash; Documentation by YARD 0.9.46
   
 </title>
 
@@ -318,6 +318,31 @@ cached their copy yet.</p>
 
   
     <span class="summary_desc"><div class='inline'><p>Returns the value of attribute executors.</p></div></span>
+  
+</li>
+
+    
+      <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#hooks-instance_method" title="#hooks (instance method)">#<strong>hooks</strong>  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+    
+    
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Returns the value of attribute hooks.</p></div></span>
   
 </li>
 
@@ -718,7 +743,8 @@ cached their copy yet.</p>
 42
 43
 44
-45</pre>
+45
+46</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/cmdx/configuration.rb', line 17</span>
@@ -726,6 +752,7 @@ cached their copy yet.</p>
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span>
   <span class='ivar'>@middlewares</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="Middlewares.html" title="CMDx::Middlewares (class)">Middlewares</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="Middlewares.html#initialize-instance_method" title="CMDx::Middlewares#initialize (method)">new</a></span></span>
   <span class='ivar'>@callbacks</span>   <span class='op'>=</span> <span class='const'><span class='object_link'><a href="Callbacks.html" title="CMDx::Callbacks (class)">Callbacks</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="Callbacks.html#initialize-instance_method" title="CMDx::Callbacks#initialize (method)">new</a></span></span>
+  <span class='ivar'>@hooks</span>       <span class='op'>=</span> <span class='const'><span class='object_link'><a href="Hooks.html" title="CMDx::Hooks (class)">Hooks</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="Hooks.html#initialize-instance_method" title="CMDx::Hooks#initialize (method)">new</a></span></span>
   <span class='ivar'>@coercions</span>   <span class='op'>=</span> <span class='const'><span class='object_link'><a href="Coercions.html" title="CMDx::Coercions (class)">Coercions</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="Coercions.html#initialize-instance_method" title="CMDx::Coercions#initialize (method)">new</a></span></span>
   <span class='ivar'>@validators</span>  <span class='op'>=</span> <span class='const'><span class='object_link'><a href="Validators.html" title="CMDx::Validators (class)">Validators</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="Validators.html#initialize-instance_method" title="CMDx::Validators#initialize (method)">new</a></span></span>
   <span class='ivar'>@executors</span>   <span class='op'>=</span> <span class='const'><span class='object_link'><a href="Executors.html" title="CMDx::Executors (class)">Executors</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="Executors.html#initialize-instance_method" title="CMDx::Executors#initialize (method)">new</a></span></span>
@@ -1084,6 +1111,47 @@ cached their copy yet.</p>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_executors'>executors</span>
   <span class='ivar'>@executors</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      
+      <span id="hooks=-instance_method"></span>
+      <div class="method_details ">
+  <h3 class="signature " id="hooks-instance_method">
+  
+    #<strong>hooks</strong>  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Returns the value of attribute hooks.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+12
+13
+14</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/configuration.rb', line 12</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_hooks'>hooks</span>
+  <span class='ivar'>@hooks</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -1588,9 +1656,9 @@ cached their copy yet.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Nov  6 16:25:23 2026 by
+  Generated on Tue Dec  8 04:53:37 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-3.4.12).
+  0.9.46 (ruby-3.4.13).
 </div>
 
     </div>

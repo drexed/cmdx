@@ -6,7 +6,7 @@
 <title>
   Module: CMDx::Workflow
   
-    &mdash; Documentation by YARD 0.9.45
+    &mdash; Documentation by YARD 0.9.46
   
 </title>
 
@@ -258,19 +258,19 @@ on a workflow is forbidden — <code>#work</code> is auto-generated to delegate 
       <pre class="lines">
 
 
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116</pre>
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/workflow.rb', line 107</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/workflow.rb', line 121</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_included'>included</span><span class='lparen'>(</span><span class='id identifier rubyid_base'>base</span><span class='rparen'>)</span>
   <span class='kw'>unless</span> <span class='id identifier rubyid_base'>base</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Class</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_base'>base</span> <span class='op'>&lt;=</span> <span class='const'><span class='object_link'><a href="Task.html" title="CMDx::Task (class)">Task</a></span></span>
@@ -317,12 +317,12 @@ on a workflow is forbidden — <code>#work</code> is auto-generated to delegate 
       <pre class="lines">
 
 
-121
-122
-123</pre>
+135
+136
+137</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/workflow.rb', line 121</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/workflow.rb', line 135</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_work'>work</span>
   <span class='const'><span class='object_link'><a href="Pipeline.html" title="CMDx::Pipeline (class)">Pipeline</a></span></span><span class='period'>.</span><span class='id identifier rubyid_execute'><span class='object_link'><a href="Pipeline.html#execute-class_method" title="CMDx::Pipeline.execute (method)">execute</a></span></span><span class='lparen'>(</span><span class='kw'>self</span><span class='rparen'>)</span>
@@ -337,9 +337,9 @@ on a workflow is forbidden — <code>#work</code> is auto-generated to delegate 
 </div>
 
       <div id="footer">
-  Generated on Fri Nov  6 16:25:20 2026 by
+  Generated on Tue Dec  8 04:53:34 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-3.4.12).
+  0.9.46 (ruby-3.4.13).
 </div>
 
     </div>

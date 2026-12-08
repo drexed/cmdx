@@ -6,7 +6,7 @@
 <title>
   Class: CMDx::Task
   
-    &mdash; Documentation by YARD 0.9.45
+    &mdash; Documentation by YARD 0.9.46
   
 </title>
 
@@ -476,6 +476,28 @@ hierarchy), so subclasses extend rather than replace.</p>
 
   
     <span class="summary_desc"><div class='inline'><p>Cloned from superclass/configuration on first call.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#hooks-class_method" title="hooks (class method)">.<strong>hooks</strong>  &#x21d2; Hooks </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Workflow pipeline <span class='object_link'><a href="Hooks.html" title="CMDx::Hooks (class)">Hooks</a></span> registry — cloned from superclass or <span class='object_link'><a href="Configuration.html#hooks-instance_method" title="CMDx::Configuration#hooks (method)">Configuration#hooks</a></span> on first call.</p></div></span>
   
 </li>
 
@@ -1149,17 +1171,17 @@ raise <code>NoMethodError</code> instead of returning <code>nil</code>.</p></div
       <pre class="lines">
 
 
-604
-605
-606
-607
-608
-609
-610
-611</pre>
+622
+623
+624
+625
+626
+627
+628
+629</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 604</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 622</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span> <span class='op'>=</span> <span class='const'>EMPTY_HASH</span><span class='rparen'>)</span>
   <span class='ivar'>@metadata</span> <span class='op'>=</span> <span class='lbrace'>{</span><span class='rbrace'>}</span>
@@ -1209,12 +1231,12 @@ raise <code>NoMethodError</code> instead of returning <code>nil</code>.</p></div
       <pre class="lines">
 
 
-596
-597
-598</pre>
+614
+615
+616</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 596</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 614</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_context'>context</span>
   <span class='ivar'>@context</span>
@@ -1250,12 +1272,12 @@ raise <code>NoMethodError</code> instead of returning <code>nil</code>.</p></div
       <pre class="lines">
 
 
-596
-597
-598</pre>
+614
+615
+616</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 596</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 614</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_errors'>errors</span>
   <span class='ivar'>@errors</span>
@@ -1291,12 +1313,12 @@ raise <code>NoMethodError</code> instead of returning <code>nil</code>.</p></div
       <pre class="lines">
 
 
-596
-597
-598</pre>
+614
+615
+616</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 596</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 614</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_metadata'>metadata</span>
   <span class='ivar'>@metadata</span>
@@ -1332,12 +1354,12 @@ raise <code>NoMethodError</code> instead of returning <code>nil</code>.</p></div
       <pre class="lines">
 
 
-596
-597
-598</pre>
+614
+615
+616</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 596</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 614</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tid'>tid</span>
   <span class='ivar'>@tid</span>
@@ -1425,12 +1447,12 @@ raise <code>NoMethodError</code> instead of returning <code>nil</code>.</p></div
       <pre class="lines">
 
 
-549
-550
-551</pre>
+567
+568
+569</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 549</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 567</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_execute'>execute</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span> <span class='op'>=</span> <span class='const'>EMPTY_HASH</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_execute'>execute</span><span class='lparen'>(</span><span class='label'>strict:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
@@ -1790,17 +1812,17 @@ breaker per task class; other forms resolve a store segment like
       <pre class="lines">
 
 
-256
-257
-258
-259
-260
-261
-262
-263</pre>
+270
+271
+272
+273
+274
+275
+276
+277</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 256</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 270</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_coercions'>coercions</span>
   <span class='ivar'>@coercions</span> <span class='op'>||=</span>
@@ -1952,18 +1974,18 @@ the locally defined one, or the superclass's.</p>
       <pre class="lines">
 
 
-412
-413
-414
-415
-416
-417
-418
-419
-420</pre>
+430
+431
+432
+433
+434
+435
+436
+437
+438</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 412</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 430</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_deprecation'>deprecation</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_value'>value</span> <span class='op'>||</span> <span class='id identifier rubyid_block'>block</span>
@@ -2019,17 +2041,17 @@ the locally defined one, or the superclass's.</p>
       <pre class="lines">
 
 
-316
-317
-318
-319
-320
-321
-322
-323</pre>
+330
+331
+332
+333
+334
+335
+336
+337</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 316</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 330</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_deprecators'>deprecators</span>
   <span class='ivar'>@deprecators</span> <span class='op'>||=</span>
@@ -2068,7 +2090,7 @@ the locally defined one, or the superclass's.</p>
         <span class='name'>type</span>
       
       
-        <span class='type'>(<tt>:middleware</tt>, <tt>:callback</tt>, <tt>:coercion</tt>, <tt>:validator</tt>, <tt>:executor</tt>, <tt>:merger</tt>, <tt>:retrier</tt>, <tt>:limiter</tt>, <tt>:deprecator</tt>, <tt>:input</tt>, <tt>:output</tt>)</span>
+        <span class='type'>(<tt>:middleware</tt>, <tt>:callback</tt>, <tt>:hook</tt>, <tt>:coercion</tt>, <tt>:validator</tt>, <tt>:executor</tt>, <tt>:merger</tt>, <tt>:retrier</tt>, <tt>:limiter</tt>, <tt>:deprecator</tt>, <tt>:input</tt>, <tt>:output</tt>)</span>
       
       
       
@@ -2115,22 +2137,6 @@ the locally defined one, or the superclass's.</p>
       <pre class="lines">
 
 
-368
-369
-370
-371
-372
-373
-374
-375
-376
-377
-378
-379
-380
-381
-382
-383
 384
 385
 386
@@ -2146,10 +2152,28 @@ the locally defined one, or the superclass's.</p>
 396
 397
 398
-399</pre>
+399
+400
+401
+402
+403
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 368</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 384</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_deregister'>deregister</span><span class='lparen'>(</span><span class='id identifier rubyid_type'>type</span><span class='comma'>,</span> <span class='op'>...</span><span class='rparen'>)</span>
   <span class='kw'>case</span> <span class='id identifier rubyid_type'>type</span>
@@ -2157,6 +2181,8 @@ the locally defined one, or the superclass's.</p>
     <span class='id identifier rubyid_middlewares'>middlewares</span><span class='period'>.</span><span class='id identifier rubyid_deregister'>deregister</span><span class='lparen'>(</span><span class='op'>...</span><span class='rparen'>)</span>
   <span class='kw'>when</span> <span class='symbol'>:callback</span>
     <span class='id identifier rubyid_callbacks'>callbacks</span><span class='period'>.</span><span class='id identifier rubyid_deregister'>deregister</span><span class='lparen'>(</span><span class='op'>...</span><span class='rparen'>)</span>
+  <span class='kw'>when</span> <span class='symbol'>:hook</span>
+    <span class='id identifier rubyid_hooks'>hooks</span><span class='period'>.</span><span class='id identifier rubyid_deregister'>deregister</span><span class='lparen'>(</span><span class='op'>...</span><span class='rparen'>)</span>
   <span class='kw'>when</span> <span class='symbol'>:coercion</span>
     <span class='id identifier rubyid_coercions'>coercions</span><span class='period'>.</span><span class='id identifier rubyid_deregister'>deregister</span><span class='lparen'>(</span><span class='op'>...</span><span class='rparen'>)</span>
   <span class='kw'>when</span> <span class='symbol'>:validator</span>
@@ -2178,7 +2204,7 @@ the locally defined one, or the superclass's.</p>
   <span class='kw'>else</span>
     <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='heredoc_beg'>&lt;&lt;~MSG</span><span class='period'>.</span><span class='id identifier rubyid_chomp'>chomp</span>
 <span class='tstring_content'>      unknown registry type </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_type'>type</span><span class='period'>.</span><span class='id identifier rubyid_inspect'>inspect</span><span class='embexpr_end'>}</span><span class='tstring_content'>;
-</span><span class='tstring_content'>      expected one of [:middleware, :callback, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output].
+</span><span class='tstring_content'>      expected one of [:middleware, :callback, :hook, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output].
 </span><span class='tstring_content'>      See https://drexed.github.io/cmdx/configuration/#registrations-register-deregister
 </span><span class='heredoc_end'>    MSG
 </span>  <span class='kw'>end</span>
@@ -2261,12 +2287,12 @@ the locally defined one, or the superclass's.</p>
       <pre class="lines">
 
 
-546
-547
-548</pre>
+564
+565
+566</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 546</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 564</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_execute'>execute</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span> <span class='op'>=</span> <span class='const'>EMPTY_HASH</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_execute'>execute</span><span class='lparen'>(</span><span class='label'>strict:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
@@ -2366,12 +2392,12 @@ failure; otherwise identical to <span class='object_link'><a href="#execute-clas
       <pre class="lines">
 
 
-558
-559
-560</pre>
+576
+577
+578</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 558</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 576</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_execute!'>execute!</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span> <span class='op'>=</span> <span class='const'>EMPTY_HASH</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_execute'>execute</span><span class='lparen'>(</span><span class='label'>strict:</span> <span class='kw'>true</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
@@ -2421,17 +2447,17 @@ failure; otherwise identical to <span class='object_link'><a href="#execute-clas
       <pre class="lines">
 
 
-276
-277
-278
-279
-280
-281
-282
-283</pre>
+290
+291
+292
+293
+294
+295
+296
+297</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 276</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 290</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_executors'>executors</span>
   <span class='ivar'>@executors</span> <span class='op'>||=</span>
@@ -2439,6 +2465,70 @@ failure; otherwise identical to <span class='object_link'><a href="#execute-clas
       <span class='id identifier rubyid_superclass'>superclass</span><span class='period'>.</span><span class='id identifier rubyid_executors'>executors</span><span class='period'>.</span><span class='id identifier rubyid_dup'>dup</span>
     <span class='kw'>else</span>
       <span class='const'><span class='object_link'><a href="../CMDx.html" title="CMDx (module)">CMDx</a></span></span><span class='period'>.</span><span class='id identifier rubyid_configuration'><span class='object_link'><a href="../CMDx.html#configuration-instance_method" title="CMDx#configuration (method)">configuration</a></span></span><span class='period'>.</span><span class='id identifier rubyid_executors'><span class='object_link'><a href="Configuration.html#executors-instance_method" title="CMDx::Configuration#executors (method)">executors</a></span></span><span class='period'>.</span><span class='id identifier rubyid_dup'>dup</span>
+    <span class='kw'>end</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="hooks-class_method">
+  
+    .<strong>hooks</strong>  &#x21d2; <tt><span class='object_link'><a href="Hooks.html" title="CMDx::Hooks (class)">Hooks</a></span></tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Workflow pipeline <span class='object_link'><a href="Hooks.html" title="CMDx::Hooks (class)">Hooks</a></span> registry — cloned from superclass or
+<span class='object_link'><a href="Configuration.html#hooks-instance_method" title="CMDx::Configuration#hooks (method)">Configuration#hooks</a></span> on first call. Only workflows include meaningful
+entries; <span class='object_link'><a href="Pipeline.html" title="CMDx::Pipeline (class)">Pipeline</a></span> dispatches hooks with a <span class='object_link'><a href="Pipeline/Frame.html" title="CMDx::Pipeline::Frame (class)">Pipeline::Frame</a></span>.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="Hooks.html" title="CMDx::Hooks (class)">Hooks</a></span></tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+244
+245
+246
+247
+248
+249
+250
+251</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 244</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_hooks'>hooks</span>
+  <span class='ivar'>@hooks</span> <span class='op'>||=</span>
+    <span class='kw'>if</span> <span class='id identifier rubyid_superclass'>superclass</span><span class='period'>.</span><span class='id identifier rubyid_respond_to?'>respond_to?</span><span class='lparen'>(</span><span class='symbol'>:hooks</span><span class='rparen'>)</span>
+      <span class='id identifier rubyid_superclass'>superclass</span><span class='period'>.</span><span class='id identifier rubyid_hooks'>hooks</span><span class='period'>.</span><span class='id identifier rubyid_dup'>dup</span>
+    <span class='kw'>else</span>
+      <span class='const'><span class='object_link'><a href="../CMDx.html" title="CMDx (module)">CMDx</a></span></span><span class='period'>.</span><span class='id identifier rubyid_configuration'><span class='object_link'><a href="../CMDx.html#configuration-instance_method" title="CMDx#configuration (method)">configuration</a></span></span><span class='period'>.</span><span class='id identifier rubyid_hooks'><span class='object_link'><a href="Configuration.html#hooks-instance_method" title="CMDx::Configuration#hooks (method)">hooks</a></span></span><span class='period'>.</span><span class='id identifier rubyid_dup'>dup</span>
     <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
     </td>
@@ -2894,21 +2984,21 @@ with names, registers them and defines accessors.</p>
       <pre class="lines">
 
 
-442
-443
-444
-445
-446
-447
-448
-449
-450
-451
-452
-453</pre>
+460
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 442</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 460</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inputs'>inputs</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_names'>names</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
   <span class='ivar'>@inputs</span> <span class='op'>||=</span>
@@ -2967,12 +3057,12 @@ with names, registers them and defines accessors.</p>
       <pre class="lines">
 
 
-503
-504
-505</pre>
+521
+522
+523</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 503</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 521</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inputs_schema'>inputs_schema</span>
   <span class='id identifier rubyid_inputs'>inputs</span><span class='period'>.</span><span class='id identifier rubyid_registry'>registry</span><span class='period'>.</span><span class='id identifier rubyid_transform_values'>transform_values</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:to_h</span><span class='rparen'>)</span>
@@ -3022,17 +3112,17 @@ with names, registers them and defines accessors.</p>
       <pre class="lines">
 
 
-306
-307
-308
-309
-310
-311
-312
-313</pre>
+320
+321
+322
+323
+324
+325
+326
+327</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 306</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 320</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_limiters'>limiters</span>
   <span class='ivar'>@limiters</span> <span class='op'>||=</span>
@@ -3307,17 +3397,17 @@ resolver; <code>false</code> disables locking on this class</p></div>
       <pre class="lines">
 
 
-286
-287
-288
-289
-290
-291
-292
-293</pre>
+300
+301
+302
+303
+304
+305
+306
+307</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 286</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 300</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_mergers'>mergers</span>
   <span class='ivar'>@mergers</span> <span class='op'>||=</span>
@@ -3612,12 +3702,12 @@ you need to set the flag dynamically.</p>
       <pre class="lines">
 
 
-475
-476
-477</pre>
+493
+494
+495</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 475</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 493</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_optional'>optional</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_names'>names</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_register'>register</span><span class='lparen'>(</span><span class='symbol'>:input</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_names'>names</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='comma'>,</span> <span class='label'>required:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
@@ -3747,21 +3837,21 @@ you need to set the flag dynamically.</p>
       <pre class="lines">
 
 
-516
-517
-518
-519
-520
-521
-522
-523
-524
-525
-526
-527</pre>
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 516</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 534</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_outputs'>outputs</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_keys'>keys</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
   <span class='ivar'>@outputs</span> <span class='op'>||=</span>
@@ -3820,12 +3910,12 @@ you need to set the flag dynamically.</p>
       <pre class="lines">
 
 
-531
-532
-533</pre>
+549
+550
+551</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 531</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 549</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_outputs_schema'>outputs_schema</span>
   <span class='id identifier rubyid_outputs'>outputs</span><span class='period'>.</span><span class='id identifier rubyid_registry'>registry</span><span class='period'>.</span><span class='id identifier rubyid_transform_values'>transform_values</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:to_h</span><span class='rparen'>)</span>
@@ -4106,7 +4196,7 @@ limit per task class; other forms resolve a store segment like
         <span class='name'>type</span>
       
       
-        <span class='type'>(<tt>:middleware</tt>, <tt>:callback</tt>, <tt>:coercion</tt>, <tt>:validator</tt>, <tt>:executor</tt>, <tt>:merger</tt>, <tt>:retrier</tt>, <tt>:limiter</tt>, <tt>:deprecator</tt>, <tt>:input</tt>, <tt>:output</tt>)</span>
+        <span class='type'>(<tt>:middleware</tt>, <tt>:callback</tt>, <tt>:hook</tt>, <tt>:coercion</tt>, <tt>:validator</tt>, <tt>:executor</tt>, <tt>:merger</tt>, <tt>:retrier</tt>, <tt>:limiter</tt>, <tt>:deprecator</tt>, <tt>:input</tt>, <tt>:output</tt>)</span>
       
       
       
@@ -4153,20 +4243,6 @@ limit per task class; other forms resolve a store segment like
       <pre class="lines">
 
 
-330
-331
-332
-333
-334
-335
-336
-337
-338
-339
-340
-341
-342
-343
 344
 345
 346
@@ -4184,10 +4260,26 @@ limit per task class; other forms resolve a store segment like
 358
 359
 360
-361</pre>
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 330</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 344</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_register'>register</span><span class='lparen'>(</span><span class='id identifier rubyid_type'>type</span><span class='comma'>,</span> <span class='op'>...</span><span class='rparen'>)</span>
   <span class='kw'>case</span> <span class='id identifier rubyid_type'>type</span>
@@ -4195,6 +4287,8 @@ limit per task class; other forms resolve a store segment like
     <span class='id identifier rubyid_middlewares'>middlewares</span><span class='period'>.</span><span class='id identifier rubyid_register'>register</span><span class='lparen'>(</span><span class='op'>...</span><span class='rparen'>)</span>
   <span class='kw'>when</span> <span class='symbol'>:callback</span>
     <span class='id identifier rubyid_callbacks'>callbacks</span><span class='period'>.</span><span class='id identifier rubyid_register'>register</span><span class='lparen'>(</span><span class='op'>...</span><span class='rparen'>)</span>
+  <span class='kw'>when</span> <span class='symbol'>:hook</span>
+    <span class='id identifier rubyid_hooks'>hooks</span><span class='period'>.</span><span class='id identifier rubyid_register'>register</span><span class='lparen'>(</span><span class='op'>...</span><span class='rparen'>)</span>
   <span class='kw'>when</span> <span class='symbol'>:coercion</span>
     <span class='id identifier rubyid_coercions'>coercions</span><span class='period'>.</span><span class='id identifier rubyid_register'>register</span><span class='lparen'>(</span><span class='op'>...</span><span class='rparen'>)</span>
   <span class='kw'>when</span> <span class='symbol'>:validator</span>
@@ -4216,7 +4310,7 @@ limit per task class; other forms resolve a store segment like
   <span class='kw'>else</span>
     <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='heredoc_beg'>&lt;&lt;~MSG</span><span class='period'>.</span><span class='id identifier rubyid_chomp'>chomp</span>
 <span class='tstring_content'>      unknown registry type </span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_type'>type</span><span class='period'>.</span><span class='id identifier rubyid_inspect'>inspect</span><span class='embexpr_end'>}</span><span class='tstring_content'>;
-</span><span class='tstring_content'>      expected one of [:middleware, :callback, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output].
+</span><span class='tstring_content'>      expected one of [:middleware, :callback, :hook, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output].
 </span><span class='tstring_content'>      See https://drexed.github.io/cmdx/configuration/#registrations-register-deregister
 </span><span class='heredoc_end'>    MSG
 </span>  <span class='kw'>end</span>
@@ -4441,12 +4535,12 @@ you need to set the flag dynamically.</p>
       <pre class="lines">
 
 
-498
-499
-500</pre>
+516
+517
+518</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 498</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 516</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_required'>required</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_names'>names</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_register'>register</span><span class='lparen'>(</span><span class='symbol'>:input</span><span class='comma'>,</span> <span class='op'>*</span><span class='id identifier rubyid_names'>names</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='comma'>,</span> <span class='label'>required:</span> <span class='kw'>true</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='rparen'>)</span>
@@ -4496,17 +4590,17 @@ you need to set the flag dynamically.</p>
       <pre class="lines">
 
 
-296
-297
-298
-299
-300
-301
-302
-303</pre>
+310
+311
+312
+313
+314
+315
+316
+317</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 296</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 310</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_retriers'>retriers</span>
   <span class='ivar'>@retriers</span> <span class='op'>||=</span>
@@ -4977,17 +5071,17 @@ as <code>result.xid</code> (see <span class='object_link'><a href="Settings.html
       <pre class="lines">
 
 
-246
-247
-248
-249
-250
-251
-252
-253</pre>
+260
+261
+262
+263
+264
+265
+266
+267</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 246</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 260</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_telemetry'>telemetry</span>
   <span class='ivar'>@telemetry</span> <span class='op'>||=</span>
@@ -5042,12 +5136,12 @@ as <code>result.xid</code> (see <span class='object_link'><a href="Settings.html
       <pre class="lines">
 
 
-536
-537
-538</pre>
+554
+555
+556</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 536</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 554</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_type'>type</span>
   <span class='ivar'>@type</span> <span class='op'>||=</span> <span class='id identifier rubyid_include?'>include?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Workflow.html" title="CMDx::Workflow (module)">Workflow</a></span></span><span class='rparen'>)</span> <span class='op'>?</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Workflow</span><span class='tstring_end'>&quot;</span></span> <span class='op'>:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Task</span><span class='tstring_end'>&quot;</span></span>
@@ -5097,17 +5191,17 @@ as <code>result.xid</code> (see <span class='object_link'><a href="Settings.html
       <pre class="lines">
 
 
-266
-267
-268
-269
-270
-271
-272
-273</pre>
+280
+281
+282
+283
+284
+285
+286
+287</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 266</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 280</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_validators'>validators</span>
   <span class='ivar'>@validators</span> <span class='op'>||=</span>
@@ -5225,13 +5319,13 @@ otherwise the <span class='object_link'><a href="Result.html" title="CMDx::Resul
       <pre class="lines">
 
 
-621
-622
-623
-624</pre>
+639
+640
+641
+642</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 621</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 639</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_execute'>execute</span><span class='lparen'>(</span><span class='label'>strict:</span> <span class='kw'>false</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="Runtime.html" title="CMDx::Runtime (class)">Runtime</a></span></span><span class='period'>.</span><span class='id identifier rubyid_execute'><span class='object_link'><a href="Runtime.html#execute-class_method" title="CMDx::Runtime.execute (method)">execute</a></span></span><span class='lparen'>(</span><span class='kw'>self</span><span class='comma'>,</span> <span class='label'>strict:</span><span class='rparen'>)</span>
@@ -5318,20 +5412,20 @@ caller frames for the <span class='object_link'><a href="Fault.html" title="CMDx
       <pre class="lines">
 
 
-690
-691
-692
-693
-694
-695
-696
-697
-698
-699
-700</pre>
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 690</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 708</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fail!'>fail!</span><span class='lparen'>(</span><span class='id identifier rubyid_reason'>reason</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_sigdata'>sigdata</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_frozen?'>frozen?</span>
@@ -5389,12 +5483,12 @@ caller frames for the <span class='object_link'><a href="Fault.html" title="CMDx
       <pre class="lines">
 
 
-628
-629
-630</pre>
+646
+647
+648</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 628</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 646</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_logger'>logger</span>
   <span class='ivar'>@logger</span> <span class='op'>||=</span> <span class='const'><span class='object_link'><a href="LoggerProxy.html" title="CMDx::LoggerProxy (module)">LoggerProxy</a></span></span><span class='period'>.</span><span class='id identifier rubyid_logger'><span class='object_link'><a href="LoggerProxy.html#logger-instance_method" title="CMDx::LoggerProxy#logger (method)">logger</a></span></span><span class='lparen'>(</span><span class='kw'>self</span><span class='rparen'>)</span>
@@ -5479,20 +5573,20 @@ onto <span class='object_link'><a href="#metadata-instance_method" title="CMDx::
       <pre class="lines">
 
 
-670
-671
-672
-673
-674
-675
-676
-677
-678
-679
-680</pre>
+688
+689
+690
+691
+692
+693
+694
+695
+696
+697
+698</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 670</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 688</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_skip!'>skip!</span><span class='lparen'>(</span><span class='id identifier rubyid_reason'>reason</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_sigdata'>sigdata</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_frozen?'>frozen?</span>
@@ -5585,20 +5679,20 @@ onto <span class='object_link'><a href="#metadata-instance_method" title="CMDx::
       <pre class="lines">
 
 
-651
-652
-653
-654
-655
-656
-657
-658
-659
-660
-661</pre>
+669
+670
+671
+672
+673
+674
+675
+676
+677
+678
+679</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 651</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 669</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_success!'>success!</span><span class='lparen'>(</span><span class='id identifier rubyid_reason'>reason</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_sigdata'>sigdata</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_frozen?'>frozen?</span>
@@ -5708,22 +5802,22 @@ thrown.</p>
       <pre class="lines">
 
 
-712
-713
-714
-715
-716
-717
-718
-719
-720
-721
-722
-723
-724</pre>
+730
+731
+732
+733
+734
+735
+736
+737
+738
+739
+740
+741
+742</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 712</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 730</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_throw!'>throw!</span><span class='lparen'>(</span><span class='id identifier rubyid_other'>other</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_sigdata'>sigdata</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_frozen?'>frozen?</span>
@@ -5787,15 +5881,15 @@ thrown.</p>
       <pre class="lines">
 
 
-637
-638
-639
-640
-641
-642</pre>
+655
+656
+657
+658
+659
+660</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 637</span>
+      <pre class="code"><span class="info file"># File 'lib/cmdx/task.rb', line 655</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_work'>work</span>
   <span class='id identifier rubyid_raise'>raise</span> <span class='const'><span class='object_link'><a href="../CMDx.html#ImplementationError-constant" title="CMDx::ImplementationError (constant)">ImplementationError</a></span></span><span class='comma'>,</span> <span class='heredoc_beg'>&lt;&lt;~MSG</span><span class='period'>.</span><span class='id identifier rubyid_chomp'>chomp</span>
@@ -5813,9 +5907,9 @@ thrown.</p>
 </div>
 
       <div id="footer">
-  Generated on Fri Nov  6 16:25:21 2026 by
+  Generated on Tue Dec  8 04:53:35 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-3.4.12).
+  0.9.46 (ruby-3.4.13).
 </div>
 
     </div>
