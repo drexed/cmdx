@@ -4,6 +4,8 @@ Docs: [docs/workflows.md](../../docs/workflows.md).
 
 Workflows compose ordered groups of tasks. A workflow is a `Task` subclass that `include`s `CMDx::Workflow`. Inputs, outputs, callbacks, middleware, retries, and settings all work the same as on a plain task.
 
+**Pipeline hooks** (`before_group`, `after_group`, `before_step`, `after_step`) live on `CMDx::Hooks` (not task callbacks). `Pipeline` dispatches them on the workflow with a `Pipeline::Frame` (group vs step fields, `skipped`/`halted` on `:after_group`, `result` on `:after_step`). Declare via workflow DSL, `register :hook`, or `config.hooks`; gates take `(workflow, frame)` like callback `if:`/`unless:` but skip per-step `after_execution` guards for progress streaming.
+
 ## Setup
 
 ```ruby

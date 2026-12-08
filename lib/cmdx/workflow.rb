@@ -84,6 +84,20 @@ module CMDx
       end
       alias task tasks
 
+      # Pipeline hook DSL — one method per {Hooks::EVENTS} entry. Registers a
+      # hook on the workflow's {Task.hooks} registry; {Pipeline} dispatches it
+      # with a {Pipeline::Frame}. Accepts a method name (Symbol), a block/Proc,
+      # or a `#call`-able, plus optional `:if` / `:unless` gates (evaluated on
+      # the workflow with the frame as an extra argument).
+      #
+      # @see Hooks
+      # @see https://drexed.github.io/cmdx/workflows/#pipeline-hooks
+      Hooks::EVENTS.each do |event|
+        define_method(event) do |callable = nil, **options, &block|
+          register(:hook, event, callable, **options, &block)
+        end
+      end
+
       private
 
       def method_added(method_name)

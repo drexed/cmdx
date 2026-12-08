@@ -9,7 +9,7 @@ module CMDx
   # cached their copy yet.
   class Configuration
 
-    attr_accessor :middlewares, :callbacks, :coercions, :validators, :executors,
+    attr_accessor :middlewares, :callbacks, :hooks, :coercions, :validators, :executors,
       :mergers, :retriers, :limiters, :deprecators, :telemetry, :store,
       :correlation_id, :default_executor, :default_locale, :strict_context,
       :backtrace_cleaner, :log_exclusions, :log_formatter, :log_level, :logger
@@ -17,6 +17,7 @@ module CMDx
     def initialize
       @middlewares = Middlewares.new
       @callbacks   = Callbacks.new
+      @hooks       = Hooks.new
       @coercions   = Coercions.new
       @validators  = Validators.new
       @executors   = Executors.new
@@ -83,6 +84,7 @@ module CMDx
     ivars = %i[
       @middlewares
       @callbacks
+      @hooks
       @coercions
       @validators
       @executors

@@ -33,6 +33,7 @@ CMDx keeps **global** defaults and lets each **task class** override or extend t
 | `correlation_id` | `nil` | Callable → one id per root run, exposed as `xid` |
 | `middlewares` | `Middlewares.new` (empty) | Global middleware stack |
 | `callbacks` | `Callbacks.new` (empty) | Global callbacks |
+| `hooks` | `Hooks.new` (empty) | Global workflow pipeline hooks (workflows only); see [Hooks](#hooks) |
 | `coercions` | `Coercions.new` (13 built-ins) | Input coercers |
 | `validators` | `Validators.new` (7 built-ins) | Input validators |
 | `executors` | `Executors.new` (`:threads`, `:fibers`) | Parallel workflow backends |
@@ -195,6 +196,39 @@ end
 `deregister(event)` alone clears **everything** for that event; add a second arg to remove one entry. Unknown event → `ArgumentError`. No matching callable → no-op.
 
 Class-level recipes: [Callbacks](callbacks.md).
+
+### Hooks
+
+Global pipeline hooks use the same **event names** as on a workflow class. Workflow-only — not task lifecycle callbacks. `CMDx::Pipeline` dispatches each hook on the **workflow instance** with a `CMDx::Pipeline::Frame` ([field reference](workflows.md#frame-attributes)). Quick map:
+
+| Event | Roughly when |
+|-------|----------------|
+| `:before_group` | After the group’s `:if`/`:unless` passes, before any step runs |
+| `:after_group` | After the group finishes; skipped groups fire only this hook (`frame.skipped == true`) |
+| `:before_step` | Immediately before a child task’s `execute` |
+| `:after_step` | Immediately after a child task returns (`frame.result` set) |
+
+```ruby
+CMDx.configure do |config|
+  # Symbol → `workflow.send(:method, frame)`
+  config.hooks.register :before_group, :track_group_start
+
+  # Class / instance with #call(workflow, frame)
+  config.hooks.register :after_step, WorkflowProgressPublisher
+
+  # Proc — runs in the workflow’s context with (frame)
+  config.hooks.register(:after_step, proc do |frame|
+    StatsD.increment("workflow.step", tags: ["step:#{frame.step_class}"])
+  end)
+
+  config.hooks.deregister :after_step                    # all :after_step hooks
+  config.hooks.deregister :after_step, WorkflowProgressPublisher # just this match (`==`)
+end
+```
+
+`deregister(event)` alone clears **everything** for that event; add a second arg to remove one entry. Unknown event → `ArgumentError`. No matching callable → no-op. Optional `:if` / `:unless` on `register` pass `frame` as an extra argument to Symbol gates and callables (same idea as callbacks).
+
+Class-level recipes: [Workflows — Pipeline hooks](workflows.md#pipeline-hooks).
 
 ### Telemetry
 

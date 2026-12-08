@@ -94,6 +94,18 @@ CMDx.configure do |config|
   # end)
 
   # ===========================================================================
+  # Pipeline hooks (workflows only)
+  # https://drexed.github.io/cmdx/workflows/#pipeline-hooks
+  # ===========================================================================
+  # :before_group, :after_group, :before_step, :after_step — invoked by
+  # CMDx::Pipeline with a Pipeline::Frame (group vs step fields; skipped/halted
+  # on after_group; result on after_step). Blocks receive (frame) with the
+  # workflow as self; #call objects receive (workflow, frame). :if / :unless
+  # gates receive the frame as an extra argument.
+  #
+  # config.hooks.register(:after_step, WorkflowProgressPublisher)
+
+  # ===========================================================================
   # Telemetry
   # https://drexed.github.io/cmdx/configuration/#telemetry
   # ===========================================================================

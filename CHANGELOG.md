@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## UNRELEASED
 
 ### Added
+- `CMDx::Hooks` — pipeline hook registry for workflows: `before_group`, `after_group`, `before_step`, and `after_step`, invoked by `CMDx::Pipeline` with a `Pipeline::Frame` payload; declare via the workflow DSL or `register :hook`, gated with `if:` / `unless:` on the workflow; global defaults via `config.hooks`
 - `Configuration#default_executor` and `Task.settings(..., default_executor:)` — default parallel `:executor` when a group omits `executor:`; `:auto` selects `:fibers` when `Fiber.scheduler` is installed, otherwise `:threads`
 - `Executors#resolve` accepts optional `default:` for parallel groups and expands `:auto` to `:fibers` when `Fiber.scheduler` is installed, otherwise `:threads`
 

@@ -236,6 +236,20 @@ module CMDx
           end
       end
 
+      # Workflow pipeline {Hooks} registry — cloned from superclass or
+      # {Configuration#hooks} on first call. Only workflows include meaningful
+      # entries; {Pipeline} dispatches hooks with a {Pipeline::Frame}.
+      #
+      # @return [Hooks]
+      def hooks
+        @hooks ||=
+          if superclass.respond_to?(:hooks)
+            superclass.hooks.dup
+          else
+            CMDx.configuration.hooks.dup
+          end
+      end
+
       Callbacks::EVENTS.each do |event|
         define_method(event) do |callable = nil, **options, &block|
           register(:callback, event, callable, **options, &block)
@@ -324,7 +338,7 @@ module CMDx
 
       # Dispatches to the appropriate registry's `register` method.
       #
-      # @param type [:middleware, :callback, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output]
+      # @param type [:middleware, :callback, :hook, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output]
       # @return [Object] the registry's self
       # @raise [ArgumentError] when `type` is unknown
       def register(type, ...)
@@ -333,6 +347,8 @@ module CMDx
           middlewares.register(...)
         when :callback
           callbacks.register(...)
+        when :hook
+          hooks.register(...)
         when :coercion
           coercions.register(...)
         when :validator
@@ -354,7 +370,7 @@ module CMDx
         else
           raise ArgumentError, <<~MSG.chomp
             unknown registry type #{type.inspect};
-            expected one of [:middleware, :callback, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output].
+            expected one of [:middleware, :callback, :hook, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output].
             See https://drexed.github.io/cmdx/configuration/#registrations-register-deregister
           MSG
         end
@@ -362,7 +378,7 @@ module CMDx
 
       # Dispatches to the appropriate registry's `deregister` method.
       #
-      # @param type [:middleware, :callback, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output]
+      # @param type [:middleware, :callback, :hook, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output]
       # @return [Object] the registry's self
       # @raise [ArgumentError] when `type` is unknown
       def deregister(type, ...)
@@ -371,6 +387,8 @@ module CMDx
           middlewares.deregister(...)
         when :callback
           callbacks.deregister(...)
+        when :hook
+          hooks.deregister(...)
         when :coercion
           coercions.deregister(...)
         when :validator
@@ -392,7 +410,7 @@ module CMDx
         else
           raise ArgumentError, <<~MSG.chomp
             unknown registry type #{type.inspect};
-            expected one of [:middleware, :callback, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output].
+            expected one of [:middleware, :callback, :hook, :coercion, :validator, :executor, :merger, :retrier, :limiter, :deprecator, :input, :output].
             See https://drexed.github.io/cmdx/configuration/#registrations-register-deregister
           MSG
         end

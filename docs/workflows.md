@@ -132,6 +132,66 @@ end
 
 Want a "soft" failure that does **not** halt? Use `skip!` with a clear reason instead of `fail!`. There is no magic switch to ignore `fail!` per group — that is by design.
 
+## Pipeline hooks
+
+Use **pipeline hooks** when you need code to run at group or step boundaries — for example streaming progress to a UI — without putting `after_execution` on every child task.
+
+Hooks are separate from [callbacks](callbacks.md): callbacks follow each task's `Runtime` lifecycle; hooks are dispatched only from `CMDx::Pipeline` on the **workflow instance**.
+
+| Hook | When it runs |
+|------|----------------|
+| `before_group` | After the group's `:if`/`:unless` passes, before any step in the group |
+| `after_group` | After the group finishes (success or failure). When the group is skipped, only this hook runs, with `frame.skipped == true` |
+| `before_step` | Immediately before a child task's `execute` |
+| `after_step` | Immediately after a child task returns (includes `frame.result`) |
+
+Register them on the workflow class (`before_step :record`, …), via `register :hook, :after_step, …`, or globally via `config.hooks` ([Configuration — Hooks](configuration.md#hooks)). Hooks run in registration order for each event.
+
+Each hook receives a `CMDx::Pipeline::Frame`. Symbol methods take `(frame)`; blocks and Procs run on the workflow (`self` is the workflow instance) and receive `(frame)`; `#call` objects get `(workflow, frame)`. Optional `:if` / `:unless` gates use the same shapes as callbacks — Symbol methods and `#call`-ables receive the frame as an extra argument so one method can branch on `frame.event` or `frame.skipped`.
+
+### `Frame` attributes
+
+| Field | Group hooks | Step hooks | Notes |
+|-------|-------------|------------|--------|
+| `event` | yes | yes | Which hook fired (`:before_group`, …) |
+| `group_index` | yes | yes | 0-based index in the declared pipeline |
+| `group` | yes | yes | `Workflow::ExecutionGroup` (`tasks` + group `options`) |
+| `strategy` | yes | yes | `:sequential` or `:parallel`; `nil` when the group was skipped |
+| `skipped` | yes | no (`false`) | `true` only on `:after_group` when the group gate failed |
+| `halted` | yes (`:after_group` only) | no (`false`) | `true` when a step in the group returned `failed?` |
+| `step_index` | `nil` | yes | Index within `group.tasks` |
+| `step_class` | `nil` | yes | Declared child class for this slot |
+| `step_instance` | `nil` | yes | Child instance built before `execute` (parallel steps use a `deep_dup`'d context) |
+| `result` | `nil` | `:after_step` only | Finalized child `Result` |
+
+Helper predicates: `frame.group_hook?` and `frame.step_hook?` mirror whether `step_index` is set.
+
+```ruby
+class OnboardingWorkflow < CMDx::Task
+  include CMDx::Workflow
+
+  after_step :broadcast_progress, if: :stream_progress?
+  before_group { |f| context.current_group = f.group_index }
+
+  task CreateProfile
+  task SendWelcome
+
+  private
+
+  def stream_progress?(_frame = nil)
+    context.stream_progress?
+  end
+
+  def broadcast_progress(frame)
+    Progress.publish(frame.step_class.name, frame.result.status)
+  end
+end
+```
+
+A nested workflow counts as **one step** — hooks fire for the nested workflow class, not each inner leaf. Parallel groups run `before_step` / `after_step` in completion order.
+
+Lower-level registration: `register :hook, :after_step, MyHook, if: :emit?` or `CMDx.configure { |c| c.hooks.register(:after_step, ...) }`.
+
 ## Rollback in workflows
 
 Picture compensation like undoing a stack of sticky notes.
