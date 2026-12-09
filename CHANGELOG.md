@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - N/A
 
+## [2.5.1] - 2026-12-09
+
+### Changes
+
+- Fix railtie available locale returning nil
+
 ## [2.5.0] - 2026-12-07
 
 ### Added

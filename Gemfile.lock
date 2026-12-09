@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    cmdx (2.5.0)
+    cmdx (2.5.1)
       bigdecimal
       date
       json
@@ -29,8 +29,8 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    prism (2.1.0)
-    prism (2.1.0-arm64-darwin)
+    prism (2.2.0)
+    prism (2.2.0-arm64-darwin)
     racc (1.8.1)
     rainbow (3.1.1)
     rake (13.4.2)
@@ -92,7 +92,7 @@ GEM
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
     yaml (0.4.0)
-    yard (0.9.46)
+    yard (0.9.47)
     yard-lint (1.15.0)
       yard (~> 0.9)
       zeitwerk (~> 2.6)
